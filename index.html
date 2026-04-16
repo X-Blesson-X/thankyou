@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Teachers!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Variables - Happier, Sunnier Pastels */
+            --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #e0f2fe 50%, #fce7f3 100%);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(255, 255, 255, 0.8);
+            --card-glow: rgba(139, 92, 246, 0.15); /* Soft purple glow */
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --btn-bg: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            --btn-hover: linear-gradient(45deg, #2563eb, #7c3aed);
+            --btn-text: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables - Cozy Night Sky */
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-glow: rgba(167, 139, 250, 0.25); /* Brighter glow for dark mode */
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --btn-bg: linear-gradient(45deg, #6366f1, #a855f7);
+            --btn-hover: linear-gradient(45deg, #4f46e5, #9333ea);
+            --input-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 1. FIXED FLOATING PARTICLES */
+        .particle {
+            position: fixed;
+            bottom: -50px; /* Start off-screen at the bottom */
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: driftUp linear forwards;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes driftUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(calc(-100vh - 100px)) rotate(360deg); opacity: 0; }
+        }
+
+        /* Top Nav / Controls */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats, .theme-toggle {
+            font-weight: 600;
+            font-size: 1rem;
+            background: var(--card-bg);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 15px var(--card-glow);
+        }
+
+        .theme-toggle {
+            color: var(--text-main);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px var(--card-glow);
+        }
+
+        /* 2. WHOLESOME HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #3b82f6, #ec4899, #8b5cf6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShine 3s linear infinite, gentleBob 4s ease-in-out infinite alternate;
+            text-shadow: 0 4px 20px rgba(255,255,255,0.2);
+        }
+
+        [data-theme="dark"] .hero h1 {
+            background: linear-gradient(45deg, #60a5fa, #f472b6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Toggle Form Button */
+        #toggleFormBtn {
+            display: inline-block;
+            width: auto;
+            padding: 1rem 2rem;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--card-glow);
+        }
+        #toggleFormBtn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--card-glow);
+        }
+
+        /* Submission Form */
+        .form-container {
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            padding: 2.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--card-border);
+            border-radius: 28px;
+            box-shadow: 0 10px 40px var(--card-glow);
+            position: relative;
+            z-index: 10;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        input:focus, textarea:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--card-glow);
+            animation: pulseBtn 2s infinite;
+        }
+
+        button.submit-btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--card-glow);
+            animation: none; /* Stops pulsing on hover */
+        }
+
+        button.submit-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            animation: none;
+            box-shadow: none;
+        }
+
+        /* 3. GLOWING, ANIMATED MESSAGES GRID */
+        .messages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            padding: 0 5% 5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .message-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            /* The Glow Effect */
+            box-shadow: 0 8px 30px var(--card-glow), inset 0 0 20px rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* Anti-blur fix */
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+            /* The Spring Animation + Gentle Float */
+            animation: popInCard 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) backwards, floatCard 7s ease-in-out infinite alternate;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .message-card:hover {
+            /* Fix: Removed rotation and scaling to stop blur, kept translate */
+            transform: translateY(-12px) !important;
+            box-shadow: 0 20px 50px var(--card-glow), inset 0 0 30px rgba(255,255,255,0.8);
+            z-index: 20;
+        }
+
+        .message-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            word-break: break-word;
+            font-weight: 400;
+        }
+
+        .message-author {
+            font-weight: 700;
+            color: #8b5cf6; /* Highlighted author name */
+            text-align: right;
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+
+        [data-theme="dark"] .message-author {
+            color: #a78bfa;
+        }
+
+        .message-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            opacity: 0.8;
+            background: rgba(0,0,0,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+        }
+
+        [data-theme="dark"] .message-date {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* NEW ANIMATIONS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes popInCard {
+            0% { opacity: 0; transform: scale(0.8) translateY(40px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        @keyframes gradientShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes gentleBob {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(139, 92, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero { padding: 2rem 1rem; }
+            header { flex-direction: column; gap: 1rem; }
+            .messages-container { grid-template-columns: 1fr; padding: 0 1.5rem 3rem; }
+            /* Dynamic fix for forms in phones */
+            .form-container { width: 95%; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <div id="particles-container"></div>
+
+    <header>
+        <div class="stats">💌 Messages: <span id="message-count">0</span></div>
+        <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ Day Mode</button>
+    </header>
+
+    <section class="hero">
+        <h1>Thank You, Teachers! 🍎✨</h1>
+        <p>Leave a message of gratitude that you want the Teachers/Students to know</p>
+        <button id="toggleFormBtn">Write a Message</button>
+    </section>
+
+    <section class="form-container" id="formContainer" style="display: none;">
+        <form id="thankYouForm">
+            <div class="form-group">
+                <input type="text" id="studentName" placeholder="Your Name " autocomplete="off" maxlength="50">
+            </div>
+            <div class="form-group">
+                <textarea id="studentMessage" placeholder="Write something you want them to know!!!!" required maxlength="400"></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">💖 Send My Thanks!</button>
+        </form>
+    </section>
+
+    <section class="messages-container" id="messagesGrid"></section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- PASTE YOUR URL AND KEY BELOW ---
+        const SUPABASE_URL = 'https://dejrbsqgarfpuuzeoukj.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRlanJic3FnYXJmcHV1emVvdWtqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzMjI1MzksImV4cCI6MjA5MTg5ODUzOX0.6q6abVHTSwm24qECCX7i3NboLwFbiz1R0QH7o52C4Ac';
+
+        // Change 'const supabase' to 'const supabaseClient'
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Core App Logic
+        const form = document.getElementById('thankYouForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messagesGrid = document.getElementById('messagesGrid');
+        const messageCountSpan = document.getElementById('message-count');
+        const themeBtn = document.getElementById('theme-btn');
+        
+        // Form Toggle Logic
+        const toggleFormBtn = document.getElementById('toggleFormBtn');
+        const formContainer = document.getElementById('formContainer');
+
+        toggleFormBtn.addEventListener('click', () => {
+            if (formContainer.style.display === 'none') {
+                formContainer.style.display = 'block';
+                toggleFormBtn.innerHTML = 'Close';
+            } else {
+                formContainer.style.display = 'none';
+                toggleFormBtn.innerHTML = 'Write a Message';
+            }
+        });
+
+        async function fetchMessages() {
+            // Change 'supabase.from' to 'supabaseClient.from'
+            const { data: messages, error } = await supabaseClient
+                .from('messages')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error("Error fetching messages:", error);
+                return;
+            }
+
+            renderMessages(messages);
+        }
+
+        function renderMessages(messagesArray) {
+            messagesGrid.innerHTML = '';
+            
+            messagesArray.forEach((msg, index) => {
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                // Stagger animations so they pop in one by one
+                card.style.animationDelay = `${(index * 0.15)}s`; 
+                
+                const dateObj = msg.created_at ? new Date(msg.created_at) : new Date();
+                const dateString = dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'message-text';
+                textDiv.textContent = `"${msg.text}"`;
+
+                const footerDiv = document.createElement('div');
+                footerDiv.style.cssText = 'display: flex; justify-content: space-between; align-items: center; margin-top: auto;';
+                
+                const dateSpan = document.createElement('span');
+                dateSpan.className = 'message-date';
+                dateSpan.textContent = dateString;
+
+                const authorSpan = document.createElement('span');
+                authorSpan.className = 'message-author';
+                authorSpan.textContent = `- ${msg.name || "A Grateful Student"}`;
+
+                footerDiv.appendChild(dateSpan);
+                footerDiv.appendChild(authorSpan);
+                
+                card.appendChild(textDiv);
+                card.appendChild(footerDiv);
+                
+                messagesGrid.appendChild(card);
+            });
+
+            messageCountSpan.textContent = messagesArray.length;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('studentName').value.trim();
+            const textInput = document.getElementById('studentMessage').value.trim();
+
+            if (!textInput) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '✨ Spreading joy...';
+
+            // Change 'supabase.from' to 'supabaseClient.from'
+            const { error } = await supabaseClient
+                .from('messages')
+                .insert([
+                    { name: nameInput || "A Grateful Student", text: textInput }
+                ]);
+
+            if (error) {
+                console.error("Error saving message:", error);
+                alert("Oops! The magic wand slipped. Please try again.");
+            } else {
+                form.reset();
+                // Hide the form automatically after submission
+                formContainer.style.display = 'none';
+                toggleFormBtn.innerHTML = 'Write a Message';
+
+                await fetchMessages();
+                
+                // Add an extra burst of particles when they successfully submit!
+                for(let i=0; i<5; i++) {
+                    setTimeout(createParticle, i * 200);
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '💖 Send My Thanks!';
+        });
+
+        // Theme Toggle Logic (Changed to default dark mode)
+        let isDarkMode = true;
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.body.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '☀️ Day Mode';
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeBtn.innerHTML = '🌙 Night Mode';
+            }
+        }
+
+        // Improved Background Particles
+        const particlesContainer = document.getElementById('particles-container');
+        const particleIcons = ['✨', '💙', '⭐', '📚', '🌟', '🎉', '🍎', '🎓'];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = particleIcons[Math.floor(Math.random() * particleIcons.length)];
+            
+            // Randomize starting horizontal position
+            particle.style.left = `${Math.random() * 95}vw`;
+            
+            // Randomize size
+            particle.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+            
+            // Randomize how fast it floats to the top (between 8 and 18 seconds)
+            particle.style.animationDuration = `${Math.random() * 10 + 8}s`;
+            
+            particlesContainer.appendChild(particle);
+
+            // Clean up the particle after it leaves the screen
+            setTimeout(() => {
+                particle.remove();
+            }, 18000);
+        }
+
+        // Spawn a new particle every 1.5 seconds
+        setInterval(createParticle, 1500);
+        
+        // Initial burst of particles when the page loads
+        for(let i=0; i<8; i++) {
+            setTimeout(createParticle, Math.random() * 2000);
+        }
+
+        // Start by fetching messages
+        fetchMessages();
+    </script>
+</body>
+</html>
